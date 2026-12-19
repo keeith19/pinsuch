@@ -4,89 +4,115 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pins UCH · Catálogo</title>
-<meta name="description" content="Catálogo de pins metálicos, llaveros y gift box de la U. Pide directo por Instagram.">
+<meta name="description" content="Catálogo de pins metálicos, llaveros y gift box de la U. Arma tu carrito y pide por Instagram.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,200;0,300;0,400;1,300;1,500&family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
-:root{--azul:#0F2E80;--azul2:#1747D6;--rojo:#E8223A;--blanco:#fff;--fondo:#F2F5FC;--tinta:#0B1B4A}
+:root{--azul:#112E78;--azul2:#0F3FC8;--agotado:#FF3B5C;--gris:#DCDCDC;--tinta:#112E78}
 *{box-sizing:border-box;margin:0}
-body{font-family:Barlow,system-ui,sans-serif;background:var(--fondo);color:var(--tinta);line-height:1.5}
-h1,h2,h3,.cond{font-family:"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+[hidden]{display:none!important}
+body{font-family:"Open Sans",system-ui,sans-serif;background:#fff;color:var(--tinta);line-height:1.6}
+h1,h2,h3{font-family:Raleway,system-ui,sans-serif;font-weight:300;text-transform:uppercase;color:var(--azul)}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
-.btn{display:inline-block;background:var(--rojo);color:#fff;font-weight:600;text-decoration:none;padding:.7rem 1.2rem;border-radius:999px;border:0;cursor:pointer;font:600 1rem Barlow,sans-serif}
-.btn:hover{background:#c71a30}
-.btn.sec{background:var(--azul2)}
-.btn.sec:hover{background:var(--azul)}
-.btn[aria-disabled=true]{background:#aab2c8;pointer-events:none}
-header{position:sticky;top:0;z-index:5;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 1.2rem;border-bottom:4px solid var(--rojo)}
-header .logo{font:800 1.7rem "Barlow Condensed";text-decoration:none;letter-spacing:.03em}
-header nav{display:flex;gap:1.2rem}
-header nav a{text-decoration:none;font-weight:500}
+:focus-visible{outline:2px solid var(--azul2);outline-offset:3px}
+.btn{display:inline-block;background:var(--azul);color:#fff;text-decoration:none;font:400 .95rem Raleway,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:.75rem 1.5rem;border:1px solid var(--azul);cursor:pointer;text-align:center}
+.btn:hover{background:#fff;color:var(--azul)}
+.btn.claro{background:transparent;color:#fff;border-color:#fff}
+.btn.claro:hover{background:#fff;color:var(--azul)}
+.btn.suave{background:#fff;color:var(--azul)}
+.btn.suave:hover{background:var(--azul);color:#fff}
+.btn[disabled],.btn[aria-disabled=true]{background:#fff;color:#8d97b5;border-color:#c5cbdc;pointer-events:none}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--azul);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 1.5rem}
+header .logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:300 1.3rem Raleway;letter-spacing:.2em}
+header .logo img{height:34px}
+header nav{display:flex;gap:1.6rem;font:400 .85rem Raleway;letter-spacing:.14em;text-transform:uppercase}
+header nav a{text-decoration:none}
 header nav a:hover{text-decoration:underline}
-@media(max-width:700px){header nav{display:none}}
-.hero{background:var(--azul);color:#fff;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:2rem;padding:3rem 1.2rem 3.5rem;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-8%;top:0;bottom:0;width:28%;background:var(--rojo);transform:skewX(-14deg);opacity:.95;z-index:0}
-.hero>*{position:relative;z-index:1}
-.hero h1{font-size:clamp(4rem,13vw,9rem);font-weight:800;font-style:italic}
-.hero h1 span{display:block;color:var(--rojo);-webkit-text-stroke:0;background:#fff;padding:0 .15em;width:max-content;transform:skewX(-6deg)}
-.hero p{font-size:1.2rem;margin:1.2rem 0 1.6rem;max-width:30ch}
-.hero img{width:100%;max-width:460px;justify-self:center;border:6px solid #fff;border-radius:6px;transform:rotate(2deg);box-shadow:10px 10px 0 var(--azul2)}
-@media(max-width:800px){.hero{grid-template-columns:1fr}.hero img{max-width:340px}}
-main{max-width:1100px;margin:0 auto;padding:2.5rem 1.2rem}
-h2{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:800;color:var(--azul);margin-bottom:1rem}
-.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
-.filtros button{font:600 1rem Barlow,sans-serif;padding:.5rem 1.1rem;border-radius:999px;border:2px solid var(--azul);background:#fff;color:var(--azul);cursor:pointer}
-.filtros button[aria-pressed=true]{background:var(--azul);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.1rem}
-.card{background:#fff;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;border:2px solid #dfe5f5;position:relative}
-.card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#ddd;display:block}
-.card.ago img{filter:grayscale(1);opacity:.6}
-.tag{position:absolute;top:.6rem;left:.6rem;background:var(--rojo);color:#fff;font:800 1.1rem "Barlow Condensed";padding:.2rem .7rem;border-radius:4px;letter-spacing:.05em}
-.info{padding:.9rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
-.info h3{font-size:1.7rem;color:var(--azul);font-weight:800}
-.info small{color:#4a5a8a}
-.info .precio{font:800 1.9rem "Barlow Condensed";color:var(--rojo);margin-top:auto}
-.info .btn{text-align:center;margin-top:.4rem}
-.banda{background:var(--azul);color:#fff;padding:3rem 1.2rem}
-.banda .in{max-width:1100px;margin:0 auto}
-.banda h2{color:#fff}
-.gb{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem;margin:1.2rem 0}
-.gb div{background:#fff;color:var(--tinta);border-radius:10px;overflow:hidden}
-.gb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.gb p{padding:.8rem}
-.gb b{font:800 2rem "Barlow Condensed";color:var(--rojo);display:block}
-.nota{background:rgba(255,255,255,.12);border-left:5px solid var(--rojo);padding:.9rem 1.1rem;max-width:62ch;margin-bottom:1.4rem}
-.pasos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;counter-reset:p}
-.pasos li{counter-increment:p;background:#fff;border-radius:10px;padding:1rem;border-top:6px solid var(--azul2)}
-.pasos li::before{content:counter(p);font:800 2.4rem "Barlow Condensed";color:var(--rojo);display:block}
-.pasos b{display:block;color:var(--azul)}
-.envios{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.1rem}
-.envios section{background:#fff;border-radius:10px;padding:1.1rem;border-top:6px solid var(--rojo)}
-.envios h3{font-size:1.6rem;color:var(--azul);margin-bottom:.4rem}
+@media(max-width:760px){header nav{display:none}}
+.portada{background:var(--azul);color:#fff;text-align:center;padding:4rem 1rem 3.5rem}
+.caja{background:#fff;color:#000;display:inline-grid;grid-template-columns:repeat(2,auto);gap:.1em 1.1rem;padding:2.2rem 2.6rem;font:300 clamp(2.4rem,8vw,4rem)/1.25 Raleway,sans-serif;letter-spacing:.1em}
+.portada h1{color:#fff;font-weight:200;font-size:clamp(1.8rem,6vw,3rem);letter-spacing:.12em;margin-top:2.2rem}
+.portada hr{width:min(300px,70%);border:0;border-top:1px solid #aab4d8;margin:1.4rem auto}
+.portada img{width:64px;opacity:.95;margin-bottom:1.8rem}
+main{max-width:1000px;margin:0 auto;padding:3rem 1.5rem}
+h2{font-size:clamp(1.8rem,5vw,2.5rem);padding-bottom:.6rem;border-bottom:1px solid var(--azul);margin-bottom:1.6rem}
+.filtros{display:flex;flex-wrap:wrap;gap:1.6rem;margin-bottom:2rem}
+.filtros button{font:400 .9rem Raleway,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:none;border:0;border-bottom:2px solid transparent;color:var(--azul);padding:.3rem 0;cursor:pointer}
+.filtros button[aria-pressed=true]{border-bottom-color:var(--azul2);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2rem 1.6rem}
+.card{display:flex;flex-direction:column}
+.card .foto{background:var(--gris);aspect-ratio:1/1;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card.ago img{filter:grayscale(1);opacity:.55}
+.info{display:flex;flex-direction:column;flex:1;padding-top:.9rem}
+.ago-tag{font:700 1.2rem "Open Sans";color:var(--agotado);letter-spacing:.02em}
+.info h3{font-size:1.45rem;border-bottom:1px solid var(--azul);padding-bottom:.35rem;margin-bottom:.5rem}
+.info small{font-style:italic;display:block}
+.precio{font:italic 700 1.1rem "Open Sans";color:var(--azul2)}
+.info .btn{margin-top:.9rem}
+.gb{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.6rem}
+.gb img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--gris);display:block}
+.gb h3{font-size:1.3rem;border-bottom:1px solid var(--azul);padding:.7rem 0 .35rem;margin-bottom:.4rem}
+.gb small{display:block;font-style:italic}
+.texto{max-width:64ch;margin:1.6rem 0}
+.texto b,.pasos b{color:var(--azul2)}
+.pasos{padding-left:1.3rem;display:grid;gap:1.1rem}
+.pasos em{display:block}
+.envios{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+.envios h3{font:700 1.05rem "Open Sans";text-transform:none;color:var(--azul2);margin-bottom:.4rem}
 .envios ul{padding-left:1.1rem}
-.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.6rem}
-.galeria img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block}
-footer{background:var(--azul);color:#fff;text-align:center;padding:2.5rem 1.2rem;border-top:6px solid var(--rojo)}
-footer p{margin:.4rem 0 1.2rem}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.6rem}
+.galeria img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--gris)}
+footer{background:var(--azul);color:#fff;text-align:center;padding:3rem 1rem}
+footer img{width:52px;margin-bottom:1rem}
+footer h2{color:#fff;border:0;margin-bottom:.4rem;padding:0}
+footer p{margin:.4rem 0 1rem}
 section[id]{scroll-margin-top:4.5rem}
+/* carrito y constructor */
+#velo{position:fixed;inset:0;background:rgba(17,46,120,.5);z-index:20}
+.panel{position:fixed;z-index:21;background:#fff;overflow:auto;padding:1.4rem;color:var(--azul)}
+#drawer{top:0;right:0;bottom:0;width:min(430px,100%);border-left:1px solid var(--azul)}
+#gbModal{top:50%;left:50%;transform:translate(-50%,-50%);width:min(780px,96%);max-height:92vh;border:1px solid var(--azul)}
+.panel h2{margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center}
+.cerrar{background:none;border:0;font-size:1.8rem;color:var(--azul);cursor:pointer;line-height:1}
+.aviso{border:1px solid var(--azul2);border-left:6px solid var(--azul2);padding:.8rem 1rem;margin-bottom:1.2rem}
+.aviso b{color:var(--azul2)}
+.item{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;padding:.8rem 0;border-bottom:1px solid #d3d9ec}
+.item small{grid-column:1/-1;font-style:italic}
+.qty{display:inline-flex;align-items:center;gap:.5rem}
+.qty button{width:1.8rem;height:1.8rem;border:1px solid var(--azul);background:#fff;color:var(--azul);cursor:pointer;font-size:1rem}
+.quitar{background:none;border:0;color:var(--agotado);cursor:pointer;font-size:.85rem;text-decoration:underline}
+.total{display:flex;justify-content:space-between;font:700 1.2rem "Open Sans";padding:1rem 0}
+.acciones{display:grid;gap:.6rem}
+.vacio{padding:1.5rem 0;font-style:italic}
+.sel{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem}
+.sel button{font:400 .9rem Raleway;letter-spacing:.08em;border:1px solid var(--azul);background:#fff;color:var(--azul);padding:.45rem .9rem;cursor:pointer}
+.sel button[aria-pressed=true]{background:var(--azul);color:#fff}
+.elige{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:.5rem;margin:.6rem 0 1rem}
+.elige button{border:1px solid #c5cbdc;background:#fff;padding:0;cursor:pointer;color:var(--azul);font-size:.75rem}
+.elige button:hover{border-color:var(--azul2)}
+.elige img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--gris);display:block}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;min-height:2rem;margin:.4rem 0 1rem}
+.chips span{background:#E8ECF8;padding:.2rem .3rem .2rem .7rem;font-size:.9rem}
+.chips button{border:0;background:none;color:var(--azul);cursor:pointer;font-size:1rem}
+.panel textarea{width:100%;border:1px solid var(--azul);padding:.6rem;font:inherit;color:var(--azul);min-height:70px;margin:.4rem 0 1rem}
+.panel h3{font-size:1.1rem;margin-top:.6rem}
 </style>
 </head>
 <body>
 <header>
-  <a class="logo" href="#top">PINS UCH</a>
+  <a class="logo" href="#top"><img src="img/buho.png" alt="">PINS UCH</a>
   <nav><a href="#catalogo">Catálogo</a><a href="#giftbox">Gift box</a><a href="#comprar">Cómo comprar</a><a href="#envios">Envíos</a></nav>
-  <a class="btn" href="https://ig.me/m/pins_uch" target="_blank" rel="noopener">Escríbenos</a>
+  <button class="btn" id="abrirCarro" type="button">Carrito (<span id="nCarro">0</span>)</button>
 </header>
 
-<div class="hero" id="top">
-  <div>
-    <h1>Pins<span>UCH</span></h1>
-    <p>Pins metálicos, llaveros y gift box de la U. Elige tus modelos y pídelos directo por Instagram.</p>
-    <a class="btn" href="https://ig.me/m/pins_uch" target="_blank" rel="noopener">Pedir por Instagram</a>
-  </div>
-  <img src="img/giftbox.jpg" alt="Gift box con pins de la U de Chile">
+<div class="portada" id="top">
+  <img src="img/buho.png" alt="Búho Pins UCH">
+  <div class="caja" aria-hidden="true"><span>C</span><span>A</span><span>T</span><span>Á</span><span>L</span><span>O</span><span>G</span><span>O</span></div>
+  <h1>Pins UCH</h1>
+  <hr>
+  <a class="btn claro" href="#catalogo">Ver catálogo</a>
 </div>
 
 <main>
@@ -95,49 +121,47 @@ section[id]{scroll-margin-top:4.5rem}
     <div class="filtros" id="filtros"></div>
     <div class="grid" id="grid"></div>
   </section>
-</main>
 
-<div class="banda" id="giftbox">
-  <div class="in">
-    <h2>Gift box: ármala a tu pinta</h2>
-    <div class="gb">
-      <div><img src="img/gb1.jpg" alt="Gift box para 1 o 2 pins" loading="lazy"><p>Para 1 o 2 pins (deslizable)<b>$900</b></p></div>
-      <div><img src="img/gb3.jpg" alt="Gift box para 3 pins" loading="lazy"><p>Para 3 pins (tapa dura)<b>$1.200</b></p></div>
-      <div><img src="img/gb5.jpg" alt="Gift box para 5 o 6 pins" loading="lazy"><p>Para 5 o 6 pins (tapa dura)<b>$1.300</b></p></div>
+  <section id="giftbox" style="margin-top:4rem">
+    <h2>Gift box</h2>
+    <p>¡Ármala a tu pinta! Es 100% personalizada: tú eliges cuántos pins lleva, cuáles son y el tipo de caja.</p>
+    <div class="gb" id="gbCards" style="margin-top:1.4rem"></div>
+    <div class="texto">
+      <p><b>¿Cómo calcular el valor?</b> La gift box tiene un precio base y le sumas los modelos de pins que incorpores. Por ejemplo, una gift box doble con los pins E2 y F4: los pins suman $8.200 y la caja $900, así que el total del pedido sería $9.100.</p>
+      <p style="margin-top:.7rem">Las cajas para 1 o 2 pins pueden ser deslizables o de tapa dura. El color de las cajas de tapa dura depende del stock. Todas las gift box incluyen stickers dentro de la caja.</p>
     </div>
-    <p class="nota"><b>¿Cómo calcular el valor?</b> La caja tiene un precio base y le sumas los pins que elijas. Ejemplo: gift box doble con los pins E2 y F4 = $8.200 en pins + $900 de caja = <b>$9.100</b>. El color de las cajas de tapa dura depende del stock. Todas incluyen stickers.</p>
-    <a class="btn" href="https://ig.me/m/pins_uch" target="_blank" rel="noopener">Armar mi gift box por Instagram</a>
-  </div>
-</div>
+    <button class="btn" id="armarGb" type="button">Armar mi gift box</button>
+  </section>
 
-<main>
-  <section id="comprar">
+  <section id="comprar" style="margin-top:4rem">
     <h2>¿Cómo comprar?</h2>
     <ol class="pasos">
-      <li><b>Elige tus productos</b>Escoge los modelos de pins o llaveros que quieres.</li>
-      <li><b>Selecciona la forma de envío</b>No realizamos entregas presenciales.</li>
-      <li><b>Paga y envía tu comprobante</b>Te enviamos los datos de pago cuando tu pedido esté armado y confirmado el envío.</li>
-      <li><b>Recibe y disfruta</b>Sube tu historia y etiqueta nuestra cuenta.</li>
+      <li><b>Elige tus productos.</b> <em>Agrega al carrito los pins, llaveros o gift box que deseas comprar.</em></li>
+      <li><b>Toma un pantallazo de tu carrito.</b> <em>Ábrelo y envíalo por Instagram a @<span class="ig"></span>.</em></li>
+      <li><b>Selecciona la forma de envío.</b> <em>No realizamos entregas presenciales.</em></li>
+      <li><b>Realiza el pago y envía tu comprobante.</b> <em>Te enviaremos los datos para el pago cuando tengas armado tu pedido y confirmado el medio de envío.</em></li>
+      <li><b>Recibe y disfruta tu compra.</b> <em>Sube tu historia y etiqueta nuestra cuenta.</em></li>
     </ol>
-    <p style="margin-top:1rem"><b>Atendemos todos los días de 10:00 a 22:30 horas.</b></p>
+    <p style="margin-top:1.4rem">Atendemos todos los días de <span class="hor"></span> horas.</p>
   </section>
 
-  <section id="envios" style="margin-top:3rem">
+  <section id="envios" style="margin-top:4rem">
     <h2>Envíos a todo Chile</h2>
     <div class="envios">
-      <section>
-        <h3>Región Metropolitana · $3.500</h3>
-        <ul><li>Con Paket, todas las comunas.</li><li>Menos de 24 horas dentro del radio urbano; hasta 72 horas fuera de él.</li><li>Se envía pagado junto al pedido.</li><li>Paket: lunes a viernes, 14:00 a 22:30 hrs.</li></ul>
-      </section>
-      <section>
-        <h3>Regiones · por pagar</h3>
-        <ul><li>Despachos 2 veces por semana.</li><li>Bluexpress: 20% de descuento, solo a domicilio. Lunes a viernes 08:00 a 22:00; sábados 08:00 a 14:00.</li><li>Starken: 10% de descuento, a sucursal o domicilio. Lunes a viernes 09:00 a 19:00; sábados 09:00 a 13:00/14:00.</li></ul>
-      </section>
+      <div>
+        <h3>Envíos con Paket (RM, todas las comunas) · <span id="paket"></span></h3>
+        <ul><li>Entrega en menos de 24 horas dentro del radio urbano.</li><li>Hasta 72 horas para comunas fuera del radio urbano.</li><li>Se envía pagado junto al pedido.</li><li>Paket: lunes a viernes de 14:00 a 22:30 hrs.</li></ul>
+      </div>
+      <div>
+        <h3>Envíos hacia regiones · por pagar</h3>
+        <p>Se realizan 2 veces por semana a través de:</p>
+        <ul><li>Bluexpress: 20% de descuento. Solamente a domicilio. Lunes a viernes de 08:00 a 22:00 hrs; sábados de 08:00 a 14:00 hrs.</li><li>Starken: 10% de descuento. Envíos a sucursal o a domicilio. Lunes a viernes de 09:00 a 19:00 hrs; sábados de 09:00 a 13:00/14:00 hrs.</li></ul>
+      </div>
     </div>
-    <p style="margin-top:1rem">Antes de finalizar la compra, envía bien tus datos de despacho. Los horarios de entrega dependen de la empresa de transporte.</p>
+    <p style="margin-top:1.2rem"><b style="color:var(--azul2)">Importante:</b> el cliente es responsable de enviar correctamente sus datos para el despacho antes de finalizar la compra. Los horarios de entrega dependen exclusivamente de la empresa de transporte.</p>
   </section>
 
-  <section style="margin-top:3rem">
+  <section style="margin-top:4rem">
     <h2>Pins en acción</h2>
     <div class="galeria">
       <img src="img/jug1.jpg" alt="Foto con un pin" loading="lazy"><img src="img/jug2.jpg" alt="Foto con un pin" loading="lazy"><img src="img/jug3.jpg" alt="Foto con un pin" loading="lazy"><img src="img/jug4.jpg" alt="Foto con un pin" loading="lazy"><img src="img/jug5.jpg" alt="Foto con un pin" loading="lazy"><img src="img/escudos.jpg" alt="Pins de escudos" loading="lazy"><img src="img/20y21.jpg" alt="Pins El 20 y El 21" loading="lazy"><img src="img/col2024.jpg" alt="Colección 2024" loading="lazy">
@@ -146,47 +170,180 @@ section[id]{scroll-margin-top:4.5rem}
 </main>
 
 <footer>
-  <h2 style="color:#fff">¿Cuál es tu pin?</h2>
-  <p>Escríbenos y armamos tu pedido.</p>
-  <a class="btn" href="https://ig.me/m/pins_uch" target="_blank" rel="noopener">Pedir por Instagram</a>
-  <p style="margin-top:1.2rem"><a href="https://www.instagram.com/pins_uch" target="_blank" rel="noopener">@pins_uch</a></p>
+  <img src="img/buho.png" alt="">
+  <h2>Pins UCH</h2>
+  <p>Síguenos en Instagram</p>
+  <p><a id="igLink" href="#" target="_blank" rel="noopener"></a></p>
 </footer>
 
+<div id="velo" hidden></div>
+
+<aside id="drawer" class="panel" role="dialog" aria-label="Carrito" hidden>
+  <h2>Tu carrito <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></h2>
+  <div class="aviso"><b>Tómale un pantallazo a tu carrito y haz tu pedido.</b><br>Luego envíalo por mensaje a nuestro Instagram @<span class="ig"></span>.</div>
+  <div id="lista"></div>
+  <div class="total"><span>Total productos</span><span id="total">$0</span></div>
+  <p style="font-size:.85rem;font-style:italic;margin-bottom:1rem">El valor no incluye el envío.</p>
+  <div class="acciones">
+    <a class="btn" id="irIg" href="#" target="_blank" rel="noopener">Ir al Instagram</a>
+    <button class="btn suave" id="copiar" type="button">Copiar pedido</button>
+    <button class="quitar" id="vaciar" type="button">Vaciar carrito</button>
+  </div>
+</aside>
+
+<div id="gbModal" class="panel" role="dialog" aria-label="Armar gift box" hidden>
+  <h2>Arma tu gift box <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></h2>
+  <h3>1. ¿Para cuántos pins?</h3>
+  <div class="sel" id="gbTam"></div>
+  <div id="gbTipoBox" hidden>
+    <h3>Tipo de caja</h3>
+    <div class="sel" id="gbTipo"></div>
+  </div>
+  <h3>2. Elige los modelos (<span id="gbCont"></span>)</h3>
+  <div class="chips" id="gbChips"></div>
+  <div class="elige" id="gbElige"></div>
+  <h3>3. Indicaciones (opcional)</h3>
+  <textarea id="gbNota" placeholder="Por ejemplo: color de caja preferido, orden de los pins, etc."></textarea>
+  <div class="total"><span id="gbDesglose"></span><span id="gbTotal"></span></div>
+  <button class="btn" id="gbAgregar" type="button" style="width:100%">Agregar al carrito</button>
+</div>
+
 <script>
-/* EDITA AQUÍ: [imagen, nombre, medidas, precio, colección, agotado(1) ]  */
-const DM="https://ig.me/m/pins_uch";
-const P=[
-["26A","Modelo 26-A","5 x 4.5 cm",4200,"2026"],["26B","Modelo 26-B","3 x 3 cm",4200,"2026"],["26C","Modelo 26-C","3 x 2 cm",4200,"2026"],
-["26D","Modelo 26-D","3 x 3 cm",4200,"2026"],["26E","Modelo 26-E","3 x 3 cm",4200,"2026"],["26F","Modelo 26-F","3 x 3 cm",4200,"2026"],
-["26G","Modelo 26-G","3 x 3 cm",4200,"2026"],["26H","Modelo 26-H","3 x 3 cm",4200,"2026"],["26I","Modelo 26-I","3 x 3 cm",4200,"2026"],["26J","Modelo 26-J","3 x 3 cm",4200,"2026"],
-["F1","Modelo F1","2.9 x 3 cm",4200,"2025",1],["F2","Modelo F2","2.5 x 3 cm",4200,"2025"],["F3","Modelo F3","3 x 2 cm",4200,"2025"],
-["F4","Modelo F4","2.5 x 3 cm",4200,"2025"],["F5","Modelo F5","3.5 x 3 cm",4200,"2025"],["F6","Modelo F6","2.5 x 2.5 cm",4000,"2025"],
-["F7","Modelo F7","3 x 1.5 cm",4200,"2025",1],["F8","Modelo F8","3 x 2.5 cm",4200,"2025"],["F9","Modelo F9","3 x 2.5 cm",4200,"2025"],["G1","Modelo G1","3 x 2.2 cm",4200,"2025"],
-["A1","Modelo A1","2.5 x 2.5 cm",4000,"2024"],["E1","Modelo E1","2 x 2.5 cm",4000,"2024"],["E2","Modelo E2","2.5 x 2.5 cm",4000,"2024"],
-["E3","Modelo E3","3 x 3 cm",4000,"2024"],["E4","Modelo E4","2.5 x 2.5 cm",4000,"2024"],["E6","Modelo E6","2.5 x 1.5 cm",4000,"2024"],
-["E7","Modelo E7","2.5 x 2.5 cm",4000,"2024"],["E8","Modelo E8","2.5 x 3 cm",4000,"2024",1],
-["llavero1","Llavero U. de Chile · escudo","4.5 x 0.5 cm · PVC/goma, argolla metálica",3000,"Llaveros"],
-["llavero2","Llavero U. de Chile · U","4.5 x 0.5 cm · PVC/goma, argolla metálica",3000,"Llaveros"]
-];
-const cols=["Todos","2026","2025","2024","Llaveros"];
+/* Los datos de esta página los genera el Editor. Si editas a mano, respeta el formato. */
+const CFG=/*CFG*/{"ig": "pins_uch", "horario": "10:00 a 22:30", "paket": 3500, "sheet": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSXDKomRK5S6ePw_43tXZaB3oxUiTTShD4LdXgfxH55EcWt2uKY4i9Yf1wEVKLmXsVrFj8f7zOCS-_-/pub?output=csv", "gift": {"1": 900, "2": 900, "3": 1200, "4": 1200, "5": 1300, "6": 1300}, "productos": [{"f": "26A.jpg", "n": "Modelo 26-A", "d": "5 x 4.5 cm", "p": 4200, "c": "2026", "a": 0}, {"f": "26B.jpg", "n": "Modelo 26-B", "d": "3 x 3 cm", "p": 4200, "c": "2026", "a": 0}, {"f": "26C.jpg", "n": "Modelo 26-C", "d": "3 x 2 cm", "p": 4200, "c": "2026", "a": 0}, {"f": "26D.jpg", "n": "Modelo 26-D", "d": "3 x 3 cm", "p": 4200, "c": "2026", "a": 0}, {"f": "26E.jpg", "n": "Modelo 26-E", "d": "3 x 3 cm", "p": 4200, "c": "2026", "a": 0}, {"f": "26F.jpg", "n": "Modelo 26-F", "d": "3 x 3 cm", "p": 4200, "c": "2026", "a": 0}, {"f": "26G.jpg", "n": "Modelo 26-G", "d": "3 x 3 cm", "p": 4200, "c": "2026", "a": 0}, {"f": "26H.jpg", "n": "Modelo 26-H", "d": "3 x 3 cm", "p": 4200, "c": "2026", "a": 0}, {"f": "26I.jpg", "n": "Modelo 26-I", "d": "3 x 3 cm", "p": 4200, "c": "2026", "a": 0}, {"f": "26J.jpg", "n": "Modelo 26-J", "d": "3 x 3 cm", "p": 4200, "c": "2026", "a": 0}, {"f": "F1.jpg", "n": "Modelo F1", "d": "2.9 x 3 cm", "p": 4200, "c": "2025", "a": 1}, {"f": "F2.jpg", "n": "Modelo F2", "d": "2.5 x 3 cm", "p": 4200, "c": "2025", "a": 0}, {"f": "F3.jpg", "n": "Modelo F3", "d": "3 x 2 cm", "p": 4200, "c": "2025", "a": 0}, {"f": "F4.jpg", "n": "Modelo F4", "d": "2.5 x 3 cm", "p": 4200, "c": "2025", "a": 0}, {"f": "F5.jpg", "n": "Modelo F5", "d": "3.5 x 3 cm", "p": 4200, "c": "2025", "a": 0}, {"f": "F6.jpg", "n": "Modelo F6", "d": "2.5 x 2.5 cm", "p": 4000, "c": "2025", "a": 0}, {"f": "F7.jpg", "n": "Modelo F7", "d": "3 x 1.5 cm", "p": 4200, "c": "2025", "a": 1}, {"f": "F8.jpg", "n": "Modelo F8", "d": "3 x 2.5 cm", "p": 4200, "c": "2025", "a": 0}, {"f": "F9.jpg", "n": "Modelo F9", "d": "3 x 2.5 cm", "p": 4200, "c": "2025", "a": 0}, {"f": "G1.jpg", "n": "Modelo G1", "d": "3 x 2.2 cm", "p": 4200, "c": "2025", "a": 0}, {"f": "A1.jpg", "n": "Modelo A1", "d": "2.5 x 2.5 cm", "p": 4000, "c": "2024", "a": 0}, {"f": "E1.jpg", "n": "Modelo E1", "d": "2 x 2.5 cm", "p": 4000, "c": "2024", "a": 0}, {"f": "E2.jpg", "n": "Modelo E2", "d": "2.5 x 2.5 cm", "p": 4000, "c": "2024", "a": 0}, {"f": "E3.jpg", "n": "Modelo E3", "d": "3 x 3 cm", "p": 4000, "c": "2024", "a": 0}, {"f": "E4.jpg", "n": "Modelo E4", "d": "2.5 x 2.5 cm", "p": 4000, "c": "2024", "a": 0}, {"f": "E6.jpg", "n": "Modelo E6", "d": "2.5 x 1.5 cm", "p": 4000, "c": "2024", "a": 0}, {"f": "E7.jpg", "n": "Modelo E7", "d": "2.5 x 2.5 cm", "p": 4000, "c": "2024", "a": 0}, {"f": "E8.jpg", "n": "Modelo E8", "d": "2.5 x 3 cm", "p": 4000, "c": "2024", "a": 1}, {"f": "llavero1.jpg", "n": "Llavero U. de Chile · escudo", "d": "4.5 x 0.5 cm · PVC/goma, argolla metálica", "p": 3000, "c": "Llaveros", "a": 0}, {"f": "llavero2.jpg", "n": "Llavero U. de Chile · U", "d": "4.5 x 0.5 cm · PVC/goma, argolla metálica", "p": 3000, "c": "Llaveros", "a": 0}]}/*END*/;
 const $=id=>document.getElementById(id);
-const clp=n=>"$"+n.toLocaleString("es-CL");
+const clp=n=>"$"+Number(n).toLocaleString("es-CL");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const code=f=>f.replace(/\.[^.]+$/,"");
+const IG=CFG.ig, DM="https://ig.me/m/"+IG;
+const P=CFG.productos.map(x=>({...x,id:code(x.f)}));
+const cols=[...new Set(P.map(p=>p.c))];
+let filtro="Todos", carro=[];
+try{carro=JSON.parse(localStorage.getItem("pinsuch_carro")||"[]")}catch(e){}
+const guardar=()=>{try{localStorage.setItem("pinsuch_carro",JSON.stringify(carro))}catch(e){}};
+
+/* textos configurables */
+document.querySelectorAll(".ig").forEach(e=>e.textContent=IG);
+document.querySelectorAll(".hor").forEach(e=>e.textContent=CFG.horario);
+$("paket").textContent=clp(CFG.paket);
+$("irIg").href=DM;
+$("igLink").href="https://www.instagram.com/"+IG;$("igLink").textContent="@"+IG;
+
+/* catálogo */
+const etiqueta=c=>/^\d/.test(c)?"Colección "+c:c;
 function pintar(c){
-  $("grid").innerHTML=P.filter(p=>c=="Todos"||p[4]==c).map(p=>{
-    const ago=p[5]?1:0;
-    return `<article class="card${ago?" ago":""}">${ago?'<span class="tag">AGOTADO</span>':""}
-    <img src="img/${p[0]}.jpg" alt="${p[1]}" loading="lazy">
-    <div class="info"><h3>${p[1]}</h3><small>${p[2]}${/^\d/.test(p[4])?" · Colección "+p[4]:""}</small>
-    <span class="precio">${clp(p[3])}</span>
-    ${ago?'<a class="btn" aria-disabled="true">Agotado</a>':`<a class="btn" href="${DM}" target="_blank" rel="noopener">Pedir por Instagram</a>`}</div></article>`}).join("");
+  filtro=c;
+  $("grid").innerHTML=P.filter(p=>c=="Todos"||p.c==c).map(p=>`<article class="card${p.a?" ago":""}"><div class="foto"><img src="img/${esc(p.f)}" alt="${esc(p.n)}" loading="lazy"></div>
+    <div class="info">${p.a?'<span class="ago-tag">AGOTADO</span>':""}<h3>${esc(p.n)}</h3>
+    <small>${/^\d/.test(p.c)?"Colección "+esc(p.c)+" · ":""}Dimensiones: ${esc(p.d)}</small>
+    <span class="precio">Valor ${clp(p.p)}</span>
+    ${p.a?'<button class="btn" disabled>Agotado</button>':`<button class="btn" data-add="${esc(p.id)}" type="button">Agregar al carrito</button>`}</div></article>`).join("");
 }
-$("filtros").innerHTML=cols.map((c,i)=>`<button aria-pressed="${i==0}">${c=="Llaveros"||c=="Todos"?c:"Colección "+c}</button>`).join("");
+$("filtros").innerHTML=["Todos",...cols].map((c,i)=>`<button type="button" data-f="${esc(c)}" aria-pressed="${i==0}">${esc(c=="Todos"?c:etiqueta(c))}</button>`).join("");
 $("filtros").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   [...$("filtros").children].forEach(x=>x.setAttribute("aria-pressed",x==b));
-  pintar(cols[[...$("filtros").children].indexOf(b)]);
+  pintar(b.dataset.f);
 });
-pintar("Todos");
+$("grid").addEventListener("click",e=>{
+  const b=e.target.closest("[data-add]");if(!b)return;
+  const p=P.find(x=>x.id==b.dataset.add);if(!p)return;
+  const it=carro.find(x=>x.k==p.id);
+  if(it)it.q++;else carro.push({k:p.id,n:p.n,p:p.p,q:1});
+  guardar();pintarCarro();
+  b.textContent="Agregado ✓";setTimeout(()=>b.textContent="Agregar al carrito",1100);
+});
+
+/* gift box: tarjetas informativas */
+const G=CFG.gift,S=[1,2,3,4,5,6];
+const filaPrecio=a=>a.map(n=>`${n} ${n==1?"pin":"pins"}: ${clp(G[n])}`).join(" · ");
+$("gbCards").innerHTML=[["gb1.jpg","Para 1 o 2 pins",[1,2],"Deslizable o tapa dura"],["gb3.jpg","Para 3 o 4 pins",[3,4],"Tapa dura"],["gb5.jpg","Para 5 o 6 pins",[5,6],"Tapa dura"]]
+  .map(([i,t,a,s])=>`<div><img src="img/${i}" alt="${t}" loading="lazy"><h3>${t}</h3><span class="precio">${filaPrecio(a)}</span><small>${s}</small></div>`).join("");
+
+/* constructor de gift box */
+let gb={n:3,tipo:"Tapa dura",sel:[]};
+const elegibles=()=>P.filter(p=>!p.a&&p.c!="Llaveros");
+function pintarGb(){
+  if(gb.sel.length>gb.n)gb.sel.length=gb.n;
+  $("gbTam").innerHTML=S.map(n=>`<button type="button" data-n="${n}" aria-pressed="${gb.n==n}">${n} ${n==1?"pin":"pins"}</button>`).join("");
+  $("gbTipoBox").hidden=gb.n>2;
+  if(gb.n>2)gb.tipo="Tapa dura";
+  $("gbTipo").innerHTML=["Deslizable","Tapa dura"].map(t=>`<button type="button" data-t="${t}" aria-pressed="${gb.tipo==t}">${t}</button>`).join("");
+  $("gbCont").textContent=gb.sel.length+" de "+gb.n;
+  $("gbChips").innerHTML=gb.sel.length?gb.sel.map((id,i)=>`<span>${esc(P.find(p=>p.id==id).n)} <button type="button" data-q="${i}" aria-label="Quitar">×</button></span>`).join(""):'<em>Aún no eliges modelos.</em>';
+  $("gbElige").innerHTML=elegibles().map(p=>`<button type="button" data-p="${esc(p.id)}" title="${esc(p.n)}"><img src="img/${esc(p.f)}" alt="${esc(p.n)}" loading="lazy">${esc(p.n.replace("Modelo ",""))}</button>`).join("");
+  const pins=gb.sel.reduce((s,id)=>s+P.find(p=>p.id==id).p,0), caja=G[gb.n];
+  $("gbDesglose").textContent=`Caja ${clp(caja)} + pins ${clp(pins)}`;
+  $("gbTotal").textContent=clp(caja+pins);
+  $("gbAgregar").disabled=gb.sel.length!=gb.n;
+  $("gbAgregar").textContent=gb.sel.length==gb.n?"Agregar al carrito":`Elige ${gb.n-gb.sel.length} más`;
+}
+$("gbModal").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.n){gb.n=+b.dataset.n;pintarGb()}
+  else if(b.dataset.t){gb.tipo=b.dataset.t;pintarGb()}
+  else if(b.dataset.p){if(gb.sel.length<gb.n){gb.sel.push(b.dataset.p);pintarGb()}}
+  else if(b.dataset.q){gb.sel.splice(+b.dataset.q,1);pintarGb()}
+});
+$("gbAgregar").addEventListener("click",()=>{
+  if(gb.sel.length!=gb.n)return;
+  const pins=gb.sel.reduce((s,id)=>s+P.find(p=>p.id==id).p,0);
+  const nota=$("gbNota").value.trim();
+  carro.push({k:"gb"+Date.now(),n:`Gift box ${gb.n} ${gb.n==1?"pin":"pins"} (${gb.tipo.toLowerCase()})`,
+    det:"Pins: "+gb.sel.map(id=>P.find(p=>p.id==id).n.replace("Modelo ","")).join(", ")+(nota?" · Nota: "+nota:""),p:G[gb.n]+pins,q:1});
+  guardar();gb.sel=[];$("gbNota").value="";cerrar();pintarCarro();abrir("drawer");
+});
+
+/* carrito */
+function pintarCarro(){
+  $("nCarro").textContent=carro.reduce((s,i)=>s+i.q,0);
+  $("lista").innerHTML=carro.length?carro.map((i,x)=>`<div class="item"><strong>${esc(i.n)}</strong><span>${clp(i.p*i.q)}</span>
+    ${i.det?`<small>${esc(i.det)}</small>`:""}
+    <span class="qty"><button type="button" data-m="${x}" aria-label="Menos">−</button>${i.q}<button type="button" data-s="${x}" aria-label="Más">+</button></span>
+    <button class="quitar" type="button" data-x="${x}">Quitar</button></div>`).join(""):'<p class="vacio">Tu carrito está vacío. Agrega productos desde el catálogo.</p>';
+  $("total").textContent=clp(carro.reduce((s,i)=>s+i.p*i.q,0));
+}
+$("lista").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const d=b.dataset;
+  if(d.s!==undefined)carro[+d.s].q++;
+  else if(d.m!==undefined){if(--carro[+d.m].q<1)carro.splice(+d.m,1)}
+  else if(d.x!==undefined)carro.splice(+d.x,1);
+  guardar();pintarCarro();
+});
+$("vaciar").addEventListener("click",()=>{carro=[];guardar();pintarCarro()});
+$("copiar").addEventListener("click",async()=>{
+  if(!carro.length)return;
+  const t="Pedido Pins UCH\n"+carro.map(i=>`${i.q} x ${i.n}${i.det?" ("+i.det+")":""} — ${clp(i.p*i.q)}`).join("\n")+"\nTotal productos: "+$("total").textContent+" (sin envío)";
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}
+  $("copiar").textContent="Pedido copiado ✓";setTimeout(()=>$("copiar").textContent="Copiar pedido",1400);
+});
+
+/* paneles */
+function abrir(id){$("velo").hidden=false;$(id).hidden=false}
+function cerrar(){$("velo").hidden=true;$("drawer").hidden=true;$("gbModal").hidden=true}
+$("abrirCarro").addEventListener("click",()=>abrir("drawer"));
+$("armarGb").addEventListener("click",()=>{pintarGb();abrir("gbModal")});
+$("velo").addEventListener("click",cerrar);
+document.querySelectorAll("[data-cerrar]").forEach(b=>b.addEventListener("click",cerrar));
+document.addEventListener("keydown",e=>{if(e.key=="Escape")cerrar()});
+
+pintar("Todos");pintarCarro();
+
+/* stock desde Google Sheets (opcional) */
+(async function(){
+  if(!CFG.sheet)return;
+  try{
+    const t=await (await fetch(CFG.sheet,{cache:"no-store"})).text();
+    t.trim().split(/\r?\n/).slice(1).forEach(l=>{
+      const f=l.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(x=>x.replace(/^"|"$/g,"").trim());
+      const p=P.find(x=>x.id==f[0]);if(!p)return;
+      const pr=parseInt((f[2]||"").replace(/\D/g,""));if(pr)p.p=pr;
+      p.a=/^(si|sí|x|1|agotado)$/i.test(f[3]||"")?1:0;
+    });
+    pintar(filtro);
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
