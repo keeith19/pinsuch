@@ -83,7 +83,7 @@ html{scroll-behavior:smooth}
 .baja{display:inline-block;animation:bote 1.4s ease-in-out infinite}
 @keyframes bote{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.baja{animation:none}}
-.constructor{border:1px solid var(--azul);background:#F7F9FE;padding:1.4rem;margin:1.6rem 0 0;color:var(--azul)}
+.constructor{border:1px solid var(--azul);background:#F7F9FE;padding:1.4rem;margin:1.6rem auto 0;color:var(--azul);width:100%;max-width:900px;position:static;transform:none}
 .constructor h3{font-size:1.1rem;margin-top:.6rem}
 .constructor h3.tit{font-size:1.7rem;margin:0 0 .6rem}
 .constructor .elige{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
@@ -91,7 +91,6 @@ html{scroll-behavior:smooth}
 #velo{position:fixed;inset:0;background:rgba(17,46,120,.5);z-index:20}
 .panel{position:fixed;z-index:21;background:#fff;overflow:auto;padding:1.4rem;color:var(--azul)}
 #drawer{top:0;right:0;bottom:0;width:min(430px,100%);border-left:1px solid var(--azul)}
-#gbModal{top:50%;left:50%;transform:translate(-50%,-50%);width:min(780px,96%);max-height:92vh;border:1px solid var(--azul)}
 .panel h2{margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center}
 .cerrar{background:none;border:0;font-size:1.8rem;color:var(--azul);cursor:pointer;line-height:1}
 .aviso{border:1px solid var(--azul2);border-left:6px solid var(--azul2);padding:.8rem 1rem;margin-bottom:1.2rem}
@@ -105,7 +104,7 @@ html{scroll-behavior:smooth}
 .acciones{display:grid;gap:.6rem}
 .vacio{padding:1.5rem 0;font-style:italic}
 .sel{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem}
-.sel button{font:400 .9rem Raleway;letter-spacing:.08em;border:1px solid var(--azul);background:#fff;color:var(--azul);padding:.45rem .9rem;cursor:pointer}
+.sel button{font:400 .9rem Raleway,sans-serif;letter-spacing:.08em;border:1px solid var(--azul);background:#fff;color:var(--azul);padding:.45rem .9rem;cursor:pointer}
 .sel button[aria-pressed=true]{background:var(--azul);color:#fff}
 .elige{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:.5rem;margin:.6rem 0 1rem}
 .elige button{border:1px solid #c5cbdc;background:#fff;padding:0;cursor:pointer;color:var(--azul);font-size:.75rem}
@@ -125,6 +124,8 @@ html{scroll-behavior:smooth}
 .extra label{display:inline-flex;gap:.3rem;margin-right:1rem}
 .falta{color:var(--agotado);font-size:.85rem;margin-bottom:.6rem}
 .lin{display:flex;justify-content:space-between;padding:.15rem 0}
+.total{gap:1rem}
+@media(max-width:760px){header .logo{font-size:1rem;letter-spacing:.12em;white-space:nowrap}header .logo img{height:28px}}
 .total{border-top:1px solid var(--azul);margin-top:.8rem}
 </style>
 </head>
