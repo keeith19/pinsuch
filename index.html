@@ -115,6 +115,15 @@ html{scroll-behavior:smooth}
 .chips button{border:0;background:none;color:var(--azul);cursor:pointer;font-size:1rem}
 .panel textarea{width:100%;border:1px solid var(--azul);padding:.6rem;font:inherit;color:var(--azul);min-height:70px;margin:.4rem 0 1rem}
 .panel h3{font-size:1.1rem;margin-top:.6rem}
+#pedido{top:50%;left:50%;transform:translate(-50%,-50%);width:min(560px,96%);max-height:92vh;border:1px solid var(--azul)}
+.campo{margin-bottom:.8rem}
+.campo>label{display:block;font-size:.85rem;font-weight:600;margin-bottom:.2rem}
+.campo input[type=text],.campo input[type=tel],.campo input[type=email]{width:100%;border:1px solid var(--azul);padding:.6rem;font:inherit;color:var(--azul);background:#fff}
+.campo.err input{border-color:var(--agotado);background:#FFF5F7}
+.campo .msg{display:block;color:var(--agotado);font-size:.8rem;min-height:1em}
+.dato{display:grid;grid-template-columns:120px 1fr;gap:.6rem;padding:.3rem 0;border-bottom:1px solid #e0e5f3;font-size:.92rem}
+.dato span{font-style:italic}
+.dato b{font-weight:600;word-break:break-word}
 .op{display:flex;gap:.6rem;align-items:flex-start;padding:.6rem;border:1px solid #c5cbdc;margin-bottom:.5rem;cursor:pointer;font-size:.92rem}
 .op input{margin-top:.35rem}
 .op small{display:block;font-style:italic}
@@ -192,8 +201,8 @@ html{scroll-behavior:smooth}
     <h2>¿Cómo comprar?</h2>
     <ol class="pasos">
       <li><b>Elige tus productos.</b> <em>Agrega al carrito los pins, llaveros o gift box que deseas comprar.</em></li>
-      <li><b>Toma un pantallazo de tu carrito.</b> <em>Ábrelo y envíalo por Instagram a @<span class="ig"></span>.</em></li>
-      <li><b>Selecciona la forma de envío.</b> <em>No realizamos entregas presenciales.</em></li>
+      <li><b>Elige la forma de envío y completa tus datos.</b> <em>No realizamos entregas presenciales. Al terminar verás el resumen de tu pedido.</em></li>
+      <li><b>Toma un pantallazo del resumen y envíalo por Instagram.</b> <em>Mándalo por mensaje a @<span class="ig"></span>.</em></li>
       <li><b>Realiza el pago y envía tu comprobante.</b> <em>Te enviaremos los datos para el pago cuando tengas armado tu pedido y confirmado el medio de envío.</em></li>
       <li><b>Recibe y disfruta tu compra.</b> <em>Sube tu historia y etiqueta nuestra cuenta.</em></li>
     </ol>
@@ -238,7 +247,7 @@ html{scroll-behavior:smooth}
 
 <aside id="drawer" class="panel" role="dialog" aria-label="Carrito" hidden>
   <h2>Tu carrito <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></h2>
-  <div class="aviso"><b>Tómale un pantallazo a tu carrito y haz tu pedido.</b><br>Luego envíalo por mensaje a nuestro Instagram @<span class="ig"></span>.</div>
+  <p style="margin-bottom:.8rem;font-size:.92rem">Revisa tus productos, elige cómo quieres recibirlos y continúa para ingresar tus datos de envío.</p>
   <div id="lista"></div>
   <h3>Forma de envío</h3>
   <div id="envOps" style="margin-top:.6rem"></div>
@@ -248,11 +257,12 @@ html{scroll-behavior:smooth}
   <div class="total"><span id="totLabel">Total productos</span><span id="total">$0</span></div>
   <p style="font-size:.85rem;font-style:italic;margin-bottom:1rem">El valor de Bluexpress y Starken varía según el destino y te lo confirmamos por mensaje. Los envíos a domicilio o sucursal se pagan al recibir; el de Punto Blue va pagado junto al pedido.</p>
   <div class="acciones">
-    <a class="btn" id="irIg" href="#" target="_blank" rel="noopener">Ir al Instagram</a>
-    <button class="btn suave" id="copiar" type="button">Copiar pedido</button>
+    <button class="btn" id="seguir" type="button">Continuar con mis datos de envío</button>
     <button class="quitar" id="vaciar" type="button">Vaciar carrito</button>
   </div>
 </aside>
+
+<div id="pedido" class="panel" role="dialog" aria-label="Datos de envío" hidden></div>
 
 
 <script>
@@ -269,7 +279,7 @@ const P=CFG.productos.map(x=>({...x,id:code(x.f)}));
 const cols=[...new Set(P.map(p=>p.c))];
 let filtro="Todos", carro=[];
 try{carro=JSON.parse(localStorage.getItem("pinsuch_carro")||"[]")}catch(e){}
-let envio={m:"",sub:"",punto:""};
+let envio={m:"",sub:""};
 try{envio=Object.assign(envio,JSON.parse(localStorage.getItem("pinsuch_envio")||"{}"))}catch(e){}
 const guardarEnv=()=>{try{localStorage.setItem("pinsuch_envio",JSON.stringify(envio))}catch(e){}};
 const BLUE="https://www.blue.cl/lockers-puntos/encuentra-tu-punto";
@@ -285,7 +295,6 @@ const guardar=()=>{try{localStorage.setItem("pinsuch_carro",JSON.stringify(carro
 document.querySelectorAll(".ig").forEach(e=>e.textContent=IG);
 document.querySelectorAll(".hor").forEach(e=>e.textContent=CFG.horario);
 $("paket").textContent=clp(CFG.paket);
-$("irIg").href=DM;
 $("igLink").href="https://www.instagram.com/"+IG;$("igLink").textContent="@"+IG;
 
 /* catálogo */
@@ -353,20 +362,15 @@ $("gbAgregar").addEventListener("click",()=>{
 });
 
 /* carrito */
+let dat={}; /* datos de envío: solo en memoria, no se guardan */
 function pintarEnvio(){
-  $("envOps").innerHTML=ENV.map(o=>{
-    const on=envio.m==o.k;
-    let x="";
-    if(on&&o.k=="bluepunto")x=`<div class="extra"><input type="text" id="punto" placeholder="¿Cuál Punto Blue? Nombre y comuna" value="${esc(envio.punto)}"><a href="${BLUE}" target="_blank" rel="noopener" style="color:var(--azul2)">Buscar mi Punto Blue</a></div>`;
-    if(on&&o.k=="starken")x=`<div class="extra"><label><input type="radio" name="sub" value="A domicilio" ${envio.sub=="A domicilio"?"checked":""}>A domicilio</label><label><input type="radio" name="sub" value="A sucursal" ${envio.sub=="A sucursal"?"checked":""}>A sucursal</label></div>`;
-    return `<label class="op"><input type="radio" name="env" value="${o.k}" ${on?"checked":""}><span><b>${o.n}</b><small>${o.d}</small></span></label>${x}`;
-  }).join("");
+  $("envOps").innerHTML=ENV.map(o=>`<label class="op"><input type="radio" name="env" value="${o.k}" ${envio.m==o.k?"checked":""}><span><b>${o.n}</b><small>${o.d}</small></span></label>`).join("");
   totales();
 }
 const envOp=()=>ENV.find(o=>o.k==envio.m);
 function envTexto(){
   const o=envOp();if(!o)return "";
-  return o.n+(envio.m=="starken"&&envio.sub?" · "+envio.sub:"")+(envio.m=="bluepunto"&&envio.punto?" · Punto: "+envio.punto:"");
+  return o.n+(envio.m=="starken"&&envio.sub?" · "+envio.sub:"");
 }
 function totales(){
   const sub=carro.reduce((s,i)=>s+i.p*i.q,0),o=envOp(),c=o&&o.c?o.c:0;
@@ -374,13 +378,12 @@ function totales(){
   $("envMonto").textContent=!o?"—":o.k=="paket"?clp(o.c):o.k=="bluepunto"&&o.c?clp(o.c):"Por confirmar";
   $("total").textContent=clp(sub+c);
   $("totLabel").textContent=!o?"Total productos":c?"Total con envío":"Total productos + envío por confirmar";
-  $("envFalta").textContent=!o?"Elige tu forma de envío.":(o.k=="bluepunto"&&!envio.punto.trim())?"Indica cuál Punto Blue.":(o.k=="starken"&&!envio.sub)?"Elige si es a domicilio o a sucursal.":"";
+  $("envFalta").textContent=!o?"Elige tu forma de envío.":"";
+  $("seguir").disabled=!(carro.length&&o);
 }
 $("envOps").addEventListener("change",e=>{
-  if(e.target.name=="env"){envio={m:e.target.value,sub:"",punto:""};guardarEnv();pintarEnvio()}
-  else if(e.target.name=="sub"){envio.sub=e.target.value;guardarEnv();totales()}
+  if(e.target.name=="env"){envio={m:e.target.value,sub:""};guardarEnv();pintarEnvio()}
 });
-$("envOps").addEventListener("input",e=>{if(e.target.id=="punto"){envio.punto=e.target.value;guardarEnv();totales()}});
 function pintarCarro(){
   $("nCarro").textContent=carro.reduce((s,i)=>s+i.q,0);
   $("lista").innerHTML=carro.length?carro.map((i,x)=>`<div class="item"><strong>${esc(i.n)}</strong><span>${clp(i.p*i.q)}</span>
@@ -398,16 +401,89 @@ $("lista").addEventListener("click",e=>{
   guardar();pintarCarro();
 });
 $("vaciar").addEventListener("click",()=>{carro=[];guardar();pintarCarro()});
-$("copiar").addEventListener("click",async()=>{
-  if(!carro.length)return;
-  const t="Pedido Pins UCH\n"+carro.map(i=>`${i.q} x ${i.n}${i.det?" ("+i.det+")":""} — ${clp(i.p*i.q)}`).join("\n")+"\nProductos: "+$("subt").textContent+"\nEnvío: "+(envTexto()||"por definir")+(envOp()?" — "+$("envMonto").textContent:"")+"\n"+$("totLabel").textContent+": "+$("total").textContent;
-  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}
-  $("copiar").textContent="Pedido copiado ✓";setTimeout(()=>$("copiar").textContent="Copiar pedido",1400);
+
+/* datos de envío y resumen */
+const CAMPO={
+ rut:["RUT","text","off","12.345.678-9"],
+ nombre:["Nombre y apellido","text","name"],
+ telefono:["Teléfono","tel","tel","+56 9 1234 5678"],
+ email:["Email","email","email"],
+ direccion:["Dirección (calle, número, depto/casa)","text","street-address"],
+ comuna:["Comuna","text","address-level2"],
+ comunareg:["Comuna y región","text","address-level2"],
+ punto:["Punto Blue elegido (nombre y dirección)","text","off"],
+ sucursal:["Sucursal Starken (nombre o dirección)","text","off"]
+};
+function camposEnvio(){
+  const m=envio.m;
+  if(m=="paket")return["nombre","telefono","email","direccion","comuna"];
+  if(m=="bluepunto")return["nombre","telefono","email","punto"];
+  if(m=="bluedom")return["nombre","telefono","email","direccion","comunareg"];
+  if(m=="starken")return envio.sub=="A sucursal"?["rut","nombre","email","telefono","sucursal"]:envio.sub=="A domicilio"?["rut","nombre","email","telefono","direccion","comuna"]:["rut","nombre","email","telefono"];
+  return[];
+}
+const cerrarX='<button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>';
+function vistaDatos(){
+  const o=envOp();
+  let h=`<h2>Datos de envío ${cerrarX}</h2><p style="margin-bottom:.8rem"><b>${esc(o.n)}</b></p>`;
+  if(envio.m=="starken")h+=`<div class="campo"><label>¿Cómo lo recibes?</label><div class="extra" style="margin:.3rem 0"><label><input type="radio" name="sub" value="A domicilio" ${envio.sub=="A domicilio"?"checked":""}>A domicilio</label><label><input type="radio" name="sub" value="A sucursal" ${envio.sub=="A sucursal"?"checked":""}>A sucursal Starken</label></div><span class="msg" id="m_sub"></span></div>`;
+  if(envio.m=="bluepunto")h+=`<p style="margin-bottom:.8rem;font-size:.92rem">Busca tu Punto Blue en el mapa y escribe cuál elegiste: <a href="${BLUE}" target="_blank" rel="noopener" style="color:var(--azul2)"><b>abrir mapa de Punto Blue</b></a></p>`;
+  h+=`<form id="fDatos" novalidate>`+camposEnvio().map(k=>{const c=CAMPO[k];return `<div class="campo" id="w_${k}"><label for="c_${k}">${c[0]}</label><input id="c_${k}" type="${c[1]}" autocomplete="${c[2]}" placeholder="${esc(c[3]||"")}" value="${esc(dat[k]||"")}"><span class="msg"></span></div>`}).join("")
+   +`<p style="font-size:.82rem;font-style:italic;margin-bottom:.8rem">Tus datos no se guardan en esta página: solo aparecen en tu resumen para que nos lo envíes por Instagram.</p><div class="acciones"><button class="btn" type="submit">Ver resumen del pedido</button><button class="btn suave" type="button" data-volver>← Volver al carrito</button></div></form>`;
+  $("pedido").innerHTML=h;$("pedido").scrollTop=0;
+}
+function validar(){
+  let primero=null;
+  const R={email:v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)||"Escribe un email válido.",
+    telefono:v=>{const n=v.replace(/\D/g,"").length;return(n>=8&&n<=12)||"Escribe un teléfono válido."},
+    rut:v=>/^\d{1,2}\.?\d{3}\.?\d{3}-?[\dkK]$/.test(v)||"Escribe tu RUT, por ejemplo 12.345.678-9."};
+  if(envio.m=="starken"&&!envio.sub){$("m_sub").textContent="Elige si es a domicilio o a sucursal.";primero="sub"}
+  camposEnvio().forEach(k=>{
+    const v=(dat[k]||"").trim(),w=$("w_"+k),r=v?(R[k]?R[k](v):true):"Este dato es obligatorio.";
+    w.classList.toggle("err",r!==true);w.querySelector(".msg").textContent=r===true?"":r;
+    if(r!==true&&!primero)primero=k;
+  });
+  if(primero&&primero!="sub")$("c_"+primero).focus();
+  else if(primero=="sub")$("m_sub").scrollIntoView({block:"center"});
+  return !primero;
+}
+function textoPedido(){
+  return "Pedido Pins UCH\n"+carro.map(i=>`${i.q} x ${i.n}${i.det?" ("+i.det+")":""} — ${clp(i.p*i.q)}`).join("\n")
+   +"\n\nProductos: "+$("subt").textContent+"\nEnvío: "+envTexto()+" — "+$("envMonto").textContent+"\n"+$("totLabel").textContent+": "+$("total").textContent
+   +"\n\nDatos de envío\n"+camposEnvio().map(k=>CAMPO[k][0]+": "+(dat[k]||"").trim()).join("\n");
+}
+function vistaResumen(){
+  $("pedido").innerHTML=`<h2>Resumen de tu pedido ${cerrarX}</h2>
+  <div class="aviso"><b>Tómale un pantallazo a tu pedido y envíalo por mensaje a nuestro Instagram @${esc(IG)}.</b><br>También puedes copiar el pedido y pegarlo en el chat.</div>`
+  +carro.map(i=>`<div class="item"><strong>${i.q} x ${esc(i.n)}</strong><span>${clp(i.p*i.q)}</span>${i.det?`<small>${esc(i.det)}</small>`:""}</div>`).join("")
+  +`<h3>Envío</h3><div class="dato"><span>Forma</span><b>${esc(envTexto())}</b></div><div class="dato"><span>Valor</span><b>${esc($("envMonto").textContent)}</b></div>`
+  +camposEnvio().map(k=>`<div class="dato"><span>${esc(CAMPO[k][0].replace(/ \(.*\)/,""))}</span><b>${esc((dat[k]||"").trim())}</b></div>`).join("")
+  +`<div class="lin" style="margin-top:.8rem"><span>Productos</span><span>${esc($("subt").textContent)}</span></div><div class="total"><span>${esc($("totLabel").textContent)}</span><span>${esc($("total").textContent)}</span></div>
+  <div class="acciones"><a class="btn" href="${DM}" target="_blank" rel="noopener">Ir al Instagram</a><button class="btn suave" type="button" data-copiar>Copiar pedido</button><button class="quitar" type="button" data-editar>← Editar mis datos</button></div>`;
+  $("pedido").scrollTop=0;
+}
+$("seguir").addEventListener("click",()=>{
+  if(!carro.length||!envOp())return;
+  $("drawer").hidden=true;$("pedido").hidden=false;vistaDatos();
+});
+$("pedido").addEventListener("input",e=>{if(e.target.id&&e.target.id.startsWith("c_"))dat[e.target.id.slice(2)]=e.target.value});
+$("pedido").addEventListener("change",e=>{if(e.target.name=="sub"){envio.sub=e.target.value;guardarEnv();vistaDatos()}});
+$("pedido").addEventListener("submit",e=>{e.preventDefault();if(validar())vistaResumen()});
+$("pedido").addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.hasAttribute("data-cerrar"))cerrar();
+  else if(b.hasAttribute("data-volver")){$("pedido").hidden=true;$("drawer").hidden=false}
+  else if(b.hasAttribute("data-editar"))vistaDatos();
+  else if(b.hasAttribute("data-copiar")){
+    const t=textoPedido();
+    try{await navigator.clipboard.writeText(t)}catch(x){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}
+    b.textContent="Pedido copiado ✓";setTimeout(()=>b.textContent="Copiar pedido",1400);
+  }
 });
 
 /* paneles */
 function abrir(id){$("velo").hidden=false;$(id).hidden=false}
-function cerrar(){$("velo").hidden=true;$("drawer").hidden=true}
+function cerrar(){$("velo").hidden=true;$("drawer").hidden=true;$("pedido").hidden=true}
 $("abrirCarro").addEventListener("click",()=>abrir("drawer"));
 $("velo").addEventListener("click",cerrar);
 document.querySelectorAll("[data-cerrar]").forEach(b=>b.addEventListener("click",cerrar));
